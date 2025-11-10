@@ -1,0 +1,4 @@
+auth:
+  existingSecret: database-auth
+persistence:
+  storageClass: gp3

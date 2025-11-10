@@ -1,0 +1,14 @@
+ingress:
+  hosts:
+    - host: notes.local.test
+      paths:
+        - path: /
+          pathType: Prefix
+          service:
+            name: frontend-frontend
+            portName: http
+        - path: /api
+          pathType: Prefix
+          service:
+            name: backend-backend
+            portNumber: 8000

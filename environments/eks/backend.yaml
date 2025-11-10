@@ -1,0 +1,24 @@
+image:
+  repository: 123456789012.dkr.ecr.us-east-1.amazonaws.com/notes-backend
+  tag: main
+
+env:
+  secret:
+    create: false
+    name: backend-env
+    data: {}
+    keys:
+      - DATABASE_URL
+
+ingress:
+  enabled: true
+  className: nginx
+  hosts:
+    - host: notes.example.com
+      paths:
+        - path: /api
+          pathType: Prefix
+  tls:
+    - hosts:
+        - notes.example.com
+      secretName: notes-tls

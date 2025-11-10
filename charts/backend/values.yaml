@@ -1,0 +1,54 @@
+fullnameOverride: ""
+nameOverride: ""
+
+replicaCount: 1
+
+image:
+  repository: backend
+  tag: "dev"
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 8000
+
+env:
+  secret:
+    create: true
+    name: ""
+    data:
+      DATABASE_URL: "postgresql+asyncpg://postgres:postgres@database:5432/appdb"
+    keys: []
+  extra: []
+
+readinessProbe:
+  path: /api/healthz
+  initialDelaySeconds: 2
+  periodSeconds: 5
+
+livenessProbe:
+  path: /api/healthz
+  initialDelaySeconds: 10
+  periodSeconds: 10
+
+ingress:
+  enabled: true
+  className: nginx
+  annotations: {}
+  hosts:
+    - host: backend.local.test
+      paths:
+        - path: /api
+          pathType: Prefix
+  tls: []
+
+resources: {}
+
+podAnnotations: {}
+podLabels: {}
+
+nodeSelector: {}
+
+tolerations: []
+
+affinity: {}
